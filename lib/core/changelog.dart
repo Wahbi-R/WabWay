@@ -11,6 +11,14 @@ import '../theme/app_text_theme.dart';
 const _kChangelog = <_Release>[
   _Release(
     version: '1.1.0',
+    build: 445,
+    label: "Android update delivered (for real)",
+    changes: [
+      "Finishes the Android build fix so the latest updates, including private split links, can reach your phone",
+    ],
+  ),
+  _Release(
+    version: '1.1.0',
     build: 444,
     label: "Android update delivered",
     changes: [

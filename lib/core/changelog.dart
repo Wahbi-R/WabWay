@@ -11,6 +11,14 @@ import '../theme/app_text_theme.dart';
 const _kChangelog = <_Release>[
   _Release(
     version: '1.1.0',
+    build: 444,
+    label: "Android update delivered",
+    changes: [
+      "The Android app builds again with the latest tools, so the private split links from the last update reach your phone",
+    ],
+  ),
+  _Release(
+    version: '1.1.0',
     build: 443,
     label: "Private split links",
     changes: [

@@ -23,8 +23,8 @@ const kReceiptsSiteUrl = 'https://receipts.wabble.ca';
 const _kSaveUrl = 'https://audio.wabble.ca/receipt/save';
 
 // The Receipts project's public anon key (the same one shipped in the
-// Receipts site's bundle) — read-only on receipt_splits, insert-only on the
-// receipt-images bucket.
+// Receipts site's bundle) — reads a split by id via rpc/get_split, insert-only
+// on the receipt-images bucket.
 const _kReceiptsSupabaseUrl = String.fromEnvironment(
   'RECEIPTS_SUPABASE_URL',
   defaultValue: 'https://syocailabsljnapwvaox.supabase.co',
@@ -222,11 +222,17 @@ abstract final class ReceiptsLinkService {
   }
 
   static Future<Map<String, dynamic>?> _fetchRaw(String splitId) async {
-    final res = await http.get(
-      Uri.parse('$_kReceiptsSupabaseUrl/rest/v1/receipt_splits'
-          '?id=eq.${Uri.encodeQueryComponent(splitId)}'
-          '&select=receipt,people,assignments,paid,approvals,history'),
-      headers: {'apikey': _kReceiptsAnonKey, 'Authorization': 'Bearer $_kReceiptsAnonKey'},
+    // Through the get_split RPC: the table itself isn't readable with the anon
+    // key (so nobody can list everyone's splits), only one split by its id.
+    final res = await http.post(
+      Uri.parse('$_kReceiptsSupabaseUrl/rest/v1/rpc/get_split'
+          '?select=receipt,people,assignments,paid,approvals,history'),
+      headers: {
+        'apikey': _kReceiptsAnonKey,
+        'Authorization': 'Bearer $_kReceiptsAnonKey',
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode({'p_id': splitId}),
     ).timeout(const Duration(seconds: 15));
     if (res.statusCode != 200) throw Exception('Receipts fetch failed (${res.statusCode})');
     final rows = jsonDecode(res.body) as List;

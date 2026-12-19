@@ -11,6 +11,14 @@ import '../theme/app_text_theme.dart';
 const _kChangelog = <_Release>[
   _Release(
     version: '1.1.0',
+    build: 446,
+    label: "Your assistants remember you",
+    changes: [
+      "Grok in your car and your other AI assistants now share a long-term memory: things you mention, like preferences, people and plans, are saved so they don't have to ask again",
+    ],
+  ),
+  _Release(
+    version: '1.1.0',
     build: 445,
     label: "Android update delivered (for real)",
     changes: [
